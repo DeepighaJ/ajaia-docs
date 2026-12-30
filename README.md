@@ -59,7 +59,15 @@ lib/            access rules (pure), file conversion, db, mock auth
 tests/          Vitest unit tests
 ```
 ## Screenshots
+
+<img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/4c989336-770e-4a3d-a756-2a79221700b9" />
+
+
+<img width="1600" height="852" alt="image" src="https://github.com/user-attachments/assets/592a5be5-29c2-4458-aafd-034944373482" />
+
+
 ![alt text](image-1.png)
+
 ## Status
 - **Working end to end:** see Features above.
 - **Known limitation:** images are not supported yet, images inside imported .docx files are dropped, and pasting images into the editor has no effect. Text, headings, lists and basic formatting import correctly.

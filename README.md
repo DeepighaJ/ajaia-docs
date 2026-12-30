@@ -2,7 +2,8 @@
 
 A small full-stack document editor inspired by Google Docs: create, rename, edit with rich text, autosave, import files, and share documents with other users.
 
-**Live demo:** <ADD VERCEL URL>
+**Live demo:** https://ajaia-docs-ten-rho.vercel.app/
+
 **Walkthrough video:** see `VIDEO_URL.txt`
 
 ## Test accounts (mocked sign-in)
@@ -19,7 +20,7 @@ Use the **"Signed in as"** menu (top right) to switch between seeded users — n
 ## Features
 - Create, rename, edit, autosave (debounced) and reopen documents
 - Rich text: bold, italic, underline, H1–H3, bulleted and numbered lists, undo/redo (Tiptap)
-- **File import:** upload `.txt`, `.md` or `.docx` (max 2 MB) → becomes a new editable document
+- **File import:** upload `.txt`, `.md` or `.docx` (max 2 MB) → becomes a new editable document (text and formatting only; images are not imported)
 - **Sharing:** owner grants **viewer** or **editor** access, can remove access; owned vs shared documents are listed separately with badges
 - **Version history:** automatic snapshots (at most every 2 minutes while editing), preview any version, restore (current state is saved first, so restores are undoable)
 - **Activity log:** "Last edited by …" under the title, plus an Activity panel (owners/editors) showing who created, imported, viewed, edited, renamed, shared or restored the document; repeated views/edits are grouped
@@ -61,5 +62,6 @@ tests/          Vitest unit tests
 ![alt text](image-1.png)
 ## Status
 - **Working end to end:** see Features above.
+- **Known limitation:** images are not supported yet, images inside imported .docx files are dropped, and pasting images into the editor has no effect. Text, headings, lists and basic formatting import correctly.
 - **Not included (intentional):** real authentication, real-time co-editing, comments.
 - **Next 2–4 hours:** see `ARCHITECTURE.md` → *What I'd build next*.

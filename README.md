@@ -21,6 +21,9 @@ Use the **"Signed in as"** menu (top right) to switch between seeded users — n
 - Rich text: bold, italic, underline, H1–H3, bulleted and numbered lists, undo/redo (Tiptap)
 - **File import:** upload `.txt`, `.md` or `.docx` (max 2 MB) → becomes a new editable document
 - **Sharing:** owner grants **viewer** or **editor** access, can remove access; owned vs shared documents are listed separately with badges
+- **Version history:** automatic snapshots (at most every 2 minutes while editing), preview any version, restore (current state is saved first, so restores are undoable)
+- **Activity log:** "Last edited by …" under the title, plus an Activity panel (owners/editors) showing who created, imported, viewed, edited, renamed, shared or restored the document; repeated views/edits are grouped
+- **Export:** download as Markdown (.md) or Print / Save as PDF
 - Server-side access checks on every API route (viewers cannot save; only owners manage sharing or delete)
 - Validation and clear error messages (empty/long titles, file type/size, payload size, no access)
 
@@ -54,8 +57,9 @@ components/     Editor (Tiptap toolbar), SharePanel, UserSwitcher
 lib/            access rules (pure), file conversion, db, mock auth
 tests/          Vitest unit tests
 ```
-
+## Screenshots
+![alt text](image-1.png)
 ## Status
 - **Working end to end:** see Features above.
-- **Not included (intentional):** real authentication, real-time co-editing, comments, version history, export.
+- **Not included (intentional):** real authentication, real-time co-editing, comments.
 - **Next 2–4 hours:** see `ARCHITECTURE.md` → *What I'd build next*.

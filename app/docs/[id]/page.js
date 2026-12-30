@@ -2,6 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Editor from "@/components/Editor";
 import SharePanel from "@/components/SharePanel";
+import HistoryPanel from "@/components/HistoryPanel";
+import ActivityPanel from "@/components/ActivityPanel";
+import { timeAgo } from "@/lib/activity";
+import { htmlToMarkdown, downloadText, safeFilename } from "@/lib/export";
 
 const SAVE_DELAY_MS = 800;
 
@@ -16,12 +20,15 @@ export default function DocPage({ params }) {
   const [saveError, setSaveError] = useState("");
   const timer = useRef(null);
   const pending = useRef(null);
+  const latestHtml = useRef("");
+  const [showHistory, setShowHistory] = useState(false);
+  const [showActivity, setShowActivity] = useState(false);
 
   useEffect(() => {
     fetch(`/api/documents/${id}`).then(async (res) => {
       const body = await res.json();
       if (!res.ok) return setLoadError(body.error || "Could not load document.");
-      setDoc(body.document); setRole(body.role); setShares(body.shares); setTitle(body.document.title);
+      latestHtml.current = body.document.content; setDoc(body.document); setRole(body.role); setShares(body.shares); setTitle(body.document.title);
     }).catch(() => setLoadError("Network error while loading the document."));
   }, [id]);
 
@@ -42,10 +49,22 @@ export default function DocPage({ params }) {
   // Debounced autosave for content.
   const onContentChange = (html) => {
     pending.current = html;
+    latestHtml.current = html;
     setSaveState("unsaved");
     clearTimeout(timer.current);
     timer.current = setTimeout(() => save({ content: pending.current }), SAVE_DELAY_MS);
   };
+
+  // Save any pending edit immediately (used before restoring a version).
+  const flushSave = async () => {
+    clearTimeout(timer.current);
+    if (pending.current !== null && saveState !== "saved") await save({ content: pending.current });
+  };
+
+  async function exportMarkdown() {
+    const md = await htmlToMarkdown(latestHtml.current);
+    downloadText(`# ${title}\n\n${md}\n`, safeFilename(title, "md"));
+  }
 
   // Warn before leaving with unsaved changes.
   useEffect(() => {
@@ -77,11 +96,27 @@ export default function DocPage({ params }) {
       </div>
       <p className="muted">
         {role === "owner" ? "You own this document." : `Shared with you by ${doc.owner_name} · ${role} access`}
+        {doc.updated_by_name && ` · Last edited by ${doc.updated_by_name} ${timeAgo(doc.updated_at)}`}
       </p>
+      <div className="doc-actions">
+        <button className={showHistory ? "small" : "secondary small"} onClick={() => setShowHistory((v) => !v)}>🕘 History</button>
+        {editable && <button className={showActivity ? "small" : "secondary small"} onClick={() => setShowActivity((v) => !v)}>📋 Activity</button>}
+        <button className="secondary small" onClick={exportMarkdown}>⬇ Export .md</button>
+        <button className="secondary small" onClick={() => window.print()}>🖨 Print / PDF</button>
+      </div>
       {saveError && <p className="error" role="alert">{saveError}</p>}
       <div className="doc-layout">
-        <Editor content={doc.content} editable={editable} onChange={onContentChange} />
-        {role === "owner" && <SharePanel docId={id} shares={shares} onChange={setShares} />}
+        <div className="print-area">
+          <h1 className="print-title">{title}</h1>
+          <Editor content={doc.content} editable={editable} onChange={onContentChange} />
+        </div>
+        {(role === "owner" || showHistory || showActivity) && (
+          <div className="side">
+            {role === "owner" && <SharePanel docId={id} shares={shares} onChange={setShares} />}
+            {showHistory && <HistoryPanel docId={id} canRestore={editable} beforeRestore={flushSave} />}
+            {showActivity && editable && <ActivityPanel docId={id} />}
+          </div>
+        )}
       </div>
     </div>
   );

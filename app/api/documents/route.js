@@ -1,4 +1,4 @@
-import { sql } from "@/lib/db";
+import { sql, recordActivity } from "@/lib/db";
 import { validateTitle } from "@/lib/access";
 import { json, error, withUser } from "@/lib/http";
 
@@ -22,7 +22,8 @@ export const POST = withUser(async (req, _ctx, user) => {
   const title = (body.title ?? "Untitled document").toString();
   const err = validateTitle(title);
   if (err) return error(err);
-  const rows = await sql()`INSERT INTO documents (title, owner_id) VALUES (${title.trim()}, ${user.id})
+  const rows = await sql()`INSERT INTO documents (title, owner_id, updated_by) VALUES (${title.trim()}, ${user.id}, ${user.id})
                            RETURNING id, title`;
+  await recordActivity(rows[0].id, user.id, "created");
   return json({ document: rows[0] }, 201);
 });

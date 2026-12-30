@@ -21,6 +21,6 @@ Switch users from the "Signed in as" menu: Alice, Bob, Carol (no passwords).
 | `screenshots/` | <optional> |
 
 ## Status
-- **Working:** create, rename, rich-text editing, autosave, reopen; .txt/.md/.docx import; sharing with viewer/editor roles; owned vs shared lists; persistence in Postgres; validation and error handling; unit tests; live deployment.
-- **Incomplete / out of scope:** real authentication, real-time collaboration, comments, version history, export.
-- **Next 2–4 hours:** real auth, overwrite protection, version history, Playwright E2E test of sharing.
+- **Working:** create, rename, rich-text editing, autosave, reopen; .txt/.md/.docx import; sharing with viewer/editor roles; owned vs shared lists; version history with preview and restore; activity log (who viewed/edited/shared, last edited by); export to Markdown and PDF; persistence in Postgres; validation and error handling; unit tests; live deployment.
+- **Incomplete / out of scope:** real authentication, real-time collaboration and live cursors, comments with @mentions (deprioritized for time).
+- **Next 2–4 hours:** real auth, overwrite protection, version diffs, Playwright E2E test of sharing.

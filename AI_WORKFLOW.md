@@ -18,7 +18,7 @@
 - <Add any bug you found in generated code and how you fixed it.>
 
 ## How I verified correctness and quality
-- Unit tests (`npm test`): permission rules (owner/editor/viewer/no access), share validation, title validation, file conversion and HTML escaping.
+- Unit tests (`npm test`): activity-log grouping and descriptions, version snapshot throttling, export filenames, permission rules (owner/editor/viewer/no access), share validation, title validation, file conversion and HTML escaping.
 - Manual end-to-end checks on the live deployment with three users: create → format → refresh (persistence) → share as editor and viewer → confirm editor can save and viewer is read-only → remove access → confirm the document disappears.
 - Error paths: empty title, unsupported file type, oversized file, opening a document without access.
 - UX review: toolbar active states, save-status indicator, owned vs shared badges, mobile layout.

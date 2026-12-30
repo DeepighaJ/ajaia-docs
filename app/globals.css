@@ -41,3 +41,27 @@ select, input { font-size: 14px; padding: 6px 8px; border: 1px solid #d1d5db; bo
 .share-form { display: flex; flex-direction: column; gap: 8px; }
 .people { list-style: none; padding: 0; font-size: 14px; }
 .people li { padding: 4px 0; }
+button.small { padding: 5px 10px; font-size: 13px; }
+.doc-actions { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.history h3 { margin-top: 0; }
+.versions { list-style: none; padding: 0; max-height: 320px; overflow: auto; font-size: 13px; }
+.versions li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+.versions li.selected { background: #eff6ff; }
+.version-actions { display: flex; gap: 6px; align-items: flex-start; }
+.preview { margin-top: 10px; }
+.preview-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+.preview .editor .ProseMirror { min-height: 120px; max-height: 300px; overflow: auto; padding: 10px 14px; font-size: 13px; }
+.print-title { display: none; }
+@media print {
+  .topbar, .back, .doc-header, .doc-actions, .toolbar, .side, .muted, .error { display: none !important; }
+  body, .container { background: #fff; margin: 0; max-width: none; }
+  .doc-layout { display: block; }
+  .print-title { display: block; font-size: 24px; margin: 0 0 12px; }
+  .editor-wrap { border: 0; }
+  .editor .ProseMirror { min-height: 0; padding: 0; }
+}
+.activity h3 { margin-top: 0; }
+.activity-list { list-style: none; padding: 0; max-height: 360px; overflow: auto; font-size: 13px; }
+.activity-list li { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.activity-list .icon { width: 20px; text-align: center; }
